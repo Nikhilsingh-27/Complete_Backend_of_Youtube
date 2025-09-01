@@ -1,0 +1,57 @@
+whenever a ascrhronous method complete it retuns a promise
+Middelware: Check before sending the response
+
+(err,req,res,next)
+
+next:flag
+Higher order funtion:function that takes functions as a argument and return
+
+Status code:
+Informational response = 100-199
+Success = 200-299
+Redirection = 300-399  //method you are trying to access is removed or move
+Client = 400-499
+Server = 500-599
+
+
+
+"mongoose-aggregate-paginate-v2": package allow aggrigation queryies injected as a plugin
+
+aggrigation pipeline framework
+
+bcrypt: build on core nodejs libray
+bcryptjs: optimized bcrypt in js with zero dependecies
+
+jwt is a bearer token: jo usko bear karta usko data bej dete hai
+                       jiske pass token hai only that can access the data thought api
+
+HTTP: data transfer in clear text formate
+HTTPS: Extra layer is add due to which data is transfer in encrypted formate
+
+URL: uniform resorce locator(location)
+URI: uniform resource Identifier
+URN: uniform resource name
+
+
+HTTP headers: metadata in key value pair
+
+Accept: application/json
+User-Agent : from where the req comes
+Authorization: Bearer-----
+Content-Type: image
+Cookie
+Cache-Control
+
+
+HTTP METHODS-
+Get : retrieve a resource
+HEAD : get only headers
+OPTIONS : which operation available on this end point eg- /user : operation = get , post, put
+TRACE : for debugging 
+DELETE
+PUT : replace a resource
+POST
+PATCH : edit a particular part in resource
+
+
+
