@@ -54,4 +54,126 @@ POST
 PATCH : edit a particular part in resource
 
 
+access token: are short lived (eg-15min) 
+refresh token: are long lived (eg-1hr)
+
+whenever you have access token you can access the feature where authentication is requrired
+eg - fileUpload feature
+
+refresh token(session token) is saved in database and also provided to the user, 
+user is validate using access token and when the access token is expired then we do not require to write the password but you hit the endpoint from where it matches the refresh token you have with the refresh token in the database, if they were same then new access token is provided to the user
+
+refresh Token is stored in database which is used to generate access token if access token is expired by sending a request
+and also used to authenticate the api in the Middelware
+
+
+
+
+//Perform left join
+//place the table value inside the array
+ {
+    $lookup: {
+      from: "authors",
+      localField: "author_id",
+      foreignField: "_id",
+      as: "author_details"
+    }
+  }
+
+output :
+{
+  "_id": 1,
+  "title": "The Great Gstsby",
+  "author_id": 100,
+  "genre": "Classic",
+  "author_details": [
+    {
+      "_id": 100,
+      "name": "F. Scott",
+      "bith_year": 1896
+    }
+  ]
+}
+
+
+
+//place at the another table value inside an object
+[
+  {
+    $lookup: {
+      from: "authors",
+      localField: "author_id",
+      foreignField: "_id",
+      as: "author_details"
+    }
+  },
+  {
+    $addFields: {
+      author_id:{
+        $first:"$author_details"
+      }
+    }
+  }
+]
+
+//output
+{
+  "author_details": [
+    {
+      "_id": 100,
+      "name": "F. Scott",
+      "bith_year": 1896
+    }
+  ],
+  "_id": 1,
+  "title": "The Great Gstsby",
+  "author_id": {
+    "_id": 100,
+    "name": "F. Scott",
+    "bith_year": 1896
+  },
+  "genre": "Classic"
+}
+
+
+or
+
+[
+  {
+    $lookup: {
+      from: "authors",
+      localField: "author_id",
+      foreignField: "_id",
+      as: "author_details"
+    }
+  },
+  {
+    $addFields: {
+      author_id:{
+        $arrayElemAt:["$author_details",0]
+      }
+    }
+  }
+]
+
+--------
+
+output : 
+{
+  "author_details": [
+    {
+      "_id": 100,
+      "name": "F. Scott",
+      "bith_year": 1896
+    }
+  ],
+  "_id": 1,
+  "title": "The Great Gstsby",
+  "author_id": {
+    "_id": 100,
+    "name": "F. Scott",
+    "bith_year": 1896
+  },
+  "genre": "Classic"
+}
 
